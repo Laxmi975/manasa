@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DSA Visualizer (Agentic AI)</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f4f4f4;
+        }
+
+        .bar {
+            display: inline-block;
+            width: 30px;
+            margin: 5px;
+            background: teal;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>📊 Data Structure Visualizer</h2>
+
+<input type="text" id="arrayInput" placeholder="Enter numbers e.g. 5,2,8,1">
+<br><br>
+
+<button onclick="start()">Start Simulation</button>
+
+<div id="visual"></div>
+<p id="explanation"></p>
+
+<script>
+async function start() {
+    let input = document.getElementById("arrayInput").value;
+
+    let response = await fetch(`http://127.0.0.1:8000/simulate?input_data=${input}`);
+    let data = await response.json();
+
+    let steps = data.steps;
+    let explanation = data.explanation;
+
+    document.getElementById("explanation").innerText = explanation;
+
+    let visual = document.getElementById("visual");
+    visual.innerHTML = "";
+
+    for (let step of steps) {
+        await new Promise(r => setTimeout(r, 500));
+
+        visual.innerHTML = "";
+
+        step.forEach(val => {
+            let bar = document.createElement("div");
+            bar.className = "bar";
+            bar.style.height = val * 20 + "px";
+            bar.innerText = val;
+            visual.appendChild(bar);
+        });
+    }
+}
+</script>
+
+</body>
+</html>
